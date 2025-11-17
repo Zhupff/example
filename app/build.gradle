@@ -1,0 +1,28 @@
+apply plugin: "com.android.application"
+
+android {
+    compileSdk 30
+    defaultConfig {
+        applicationId "com.example"
+        minSdk 24
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    viewBinding {
+        enabled true
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.2.0"
+    androidTestImplementation "androidx.test.ext:junit:1.1.1"
+    androidTestImplementation "androidx.test.espresso:espresso-core:3.2.0"
+}
